@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VORLYNX — AI-Assisted Creative Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian-black: #090D16;
+      --graphite: #202735;
+      --platinum-silver: #C5CBD5;
+      --electric-blue: #568BFF;
+      --arctic-white: #F4F7FF;
+      --deep-navy: #111B30;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: var(--platinum-silver);
+      background-color: var(--obsidian-black);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--arctic-white);
+    }
+
+    a {
+      color: var(--electric-blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--platinum-silver);
+    }
+
+    /* === Utility Classes === */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-padding {
+      padding: 60px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: var(--electric-blue);
+      color: var(--obsidian-black);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--platinum-silver);
+      color: var(--obsidian-black);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--electric-blue);
+      color: var(--electric-blue);
+    }
+
+    .btn-secondary:hover {
+      background: var(--electric-blue);
+      color: var(--obsidian-black);
+    }
+
+    /* === Header/Nav === */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(9, 13, 22, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li a {
+      color: var(--platinum-silver);
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links li a:hover {
+      color: var(--electric-blue);
+    }
+
+    /* === Hero Section === */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--platinum-silver);
+      opacity: 0.8;
+      max-width: 540px;
+      margin-bottom: 40px;
+    }
+
+    /* === Value Prop === */
+    .value-prop {
+      background: var(--deep-navy);
+      padding: 40px;
+      border-radius: 8px;
+      margin: 40px 0;
+    }
+
+    .value-prop p {
+      font-size: 1.125rem;
+      line-height: 1.8;
+    }
+
+    /* === Portfolio Section === */
+    .portfolio-item {
+      background: var(--deep-navy);
+      border-radius: 8px;
+      padding: 32px;
+      margin: 24px 0;
+      transition: transform 0.2s;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .portfolio-platform {
+      display: inline-block;
+      padding: 4px 8px;
+      background: var(--electric-blue);
+      color: var(--obsidian-black);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+
+    .portfolio-title {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .portfolio-meta {
+      color: var(--platinum-silver);
+      font-size: 0.875rem;
+      opacity: 0.6;
+      margin-bottom: 16px;
+    }
+
+    .portfolio-description {
+      color: var(--platinum-silver);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* === Feedback Section === */
+    .feedback-section {
+      background: var(--deep-navy);
+      border-radius: 8px;
+      padding: 40px;
+      margin: 40px 0;
+    }
+
+    .feedback-form {
+      max-width: 500px;
+    }
+
+    .feedback-form h3 {
+      font-size: 1.25rem;
+      margin-top: 0;
+      margin-bottom: 24px;
+    }
+
+    .feedback-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.875rem;
+    }
+
+    .feedback-form input,
+    .feedback-form textarea {
+      width: 100%;
+      padding: 12px;
+      background: var(--obsidian-black);
+      border: 1px solid var(--graphite);
+      color: var(--platinum-silver);
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      margin-bottom: 16px;
+    }
+
+    .feedback-form button {
+      width: 100%;
+    }
+
+    /* === How It Works === */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .step {
+      text-align: center;
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      background: var(--electric-blue);
+      color: var(--obsidian-black);
+      font-size: 1.5rem;
+      font-weight: 700;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    /* === Footer === */
+    footer {
+      background: var(--obsidian-black);
+      padding: 32px 0;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-links li a {
+      color: var(--platinum-silver);
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links li a:hover {
+      color: var(--electric-blue);
+    }
+
+    /* === Responsive === */
+    @media (max-width: 640px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        margin-top: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">VORLYNX</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">AI-Powered Creative Assets <br>for Small Businesses</h1>
+      <p class="hero-subtitle">I help businesses create professional social media content and visual assets using efficient AI workflows, so you can focus on running your business—not designing.</p>
+      <a href="#portfolio" class="btn">View Portfolio Samples</a>
+      <a href="#feedback" class="btn btn-secondary">Give Feedback</a>
+    </div>
+  </section>
+
+  <!-- About / Value Proposition -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <div class="value-prop">
+        <p><strong>Value proposition:</strong> I help small businesses and content creators maintain a consistent, professional online presence using AI-assisted design workflows—delivering polished social media posts, visual assets, and brand content in less time and at a fraction of traditional design costs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="section-padding">
+    <div class="container">
+      <h2 style="font-size: 2rem; margin-bottom: 40px;">Concept Portfolio Samples</h2>
+      
+      <!-- Sample 1 -->
+      <div class="portfolio-item">
+        <span class="portfolio-platform">LinkedIn</span>
+        <h3 class="portfolio-title">Sustainable Fashion Brand</h3>
+        <p class="portfolio-meta">Concept project | Free AI tools | Marked as portfolio work</p>
+        <p class="portfolio-description">A LinkedIn post for a fictional sustainable fashion brand, featuring brand story copy, sustainability angles, and product photography-inspired visual using obsidian black text, platinum silver accents, and restrained electric blue highlights.</p>
+      </div>
+
+      <!-- Sample 2 -->
+      <div class="portfolio-item">
+        <span class="portfolio-platform">Instagram</span>
+        <h3 class="portfolio-title">Productivity App Carousel</h3>
+        <p class="portfolio-meta">Concept project | Free AI tools | Marked as portfolio work</p>
+        <p class="portfolio-description">A 5-slide Instagram carousel teaching the "3-Item Rule" productivity tip. Dark technology aesthetic, minimal grid layout, electric blue accents, and clear call-to-action slide—all created with free-tier AI tools and Canva.</p>
+      </div>
+
+      <!-- Sample 3 -->
+      <div class="portfolio-item">
+        <span class="portfolio-platform">Twitter</span>
+        <h3 class="portfolio-title">Tech Consulting Insight</h3>
+        <p class="portfolio-meta">Concept project | Free AI tools | Marked as portfolio work</p>
+        <p class="portfolio-description">A Twitter post helping followers decide whether to build custom software or buy existing solutions. Concise copy, bullet-point framework, and minimal graphic using VORLYNX visual identity palette.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback Section -->
+  <section id="feedback" class="section-padding">
+    <div class="container">
+      <div class="feedback-section">
+        <h3 style="font-size: 1.5rem; margin-top: 0;">Your Feedback Matters</h3>
+        <p style="color: var(--platinum-silver); opacity: 0.6; margin-bottom: 24px;">I'm validating the VORLYNX concept and would appreciate 5 minutes of honest feedback on the portfolio samples above. No obligation—just curious what resonates and what doesn't.</p>
+        
+        <form class="feedback-form">
+          <label for="name">Name (optional)</label>
+          <input type="text" id="name" placeholder="Your name">
+          
+          <label for="email">Email (optional)</label>
+          <input type="email" id="email" placeholder="Your email">
+          
+          <label for="feedback">Feedback</label>
+          <textarea id="feedback" rows="4" placeholder="What did you think? Is the value clear? Does it look professional? What would make it more useful?"></textarea>
+          
+          <button type="submit" class="btn">Submit Feedback</button>
+        </form>
+        
+        <p style="font-size: 0.875rem; margin-top: 24px; color: var(--platinum-silver);">
+          <strong>Important:</strong> This form is not connected to any backend. Submitting will not send an email. I'm collecting feedback manually—please also email me at [placeholder] if you'd prefer.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section-padding" style="background: var(--deep-navy);">
+    <div class="container">
+      <h2 style="font-size: 2rem; margin-bottom: 40px;">How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div>Share your needs — brand, audience, goals</div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div>I create samples — AI + design refinement</div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div>You review & decide — feedback-driven, no pressure</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-container">
+      <p>&copy; 2026 VORLYNX. Beyond Intelligence. Into Possibility.</p>
+      <ul class="footer-links">
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
