@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VORLYNX — AI-Assisted Content &amp; Websites</title>
+  <title>VORLYNX — AI Content, Websites &amp; Chatbots</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -245,6 +245,15 @@
       width: 100%;
     }
 
+    .hero-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px;
+    }
+    .hero-tags span {
+      border: 1px solid var(--graphite); color: var(--platinum-silver);
+      padding: 8px 15px; border-radius: 999px; font-size: 0.85rem;
+      background: rgba(86,139,255,0.06);
+    }
+
     /* === How It Works === */
     .steps {
       display: grid;
@@ -427,10 +436,15 @@
   <!-- Hero Section -->
   <section class="hero">
     <div class="container">
-      <h1 class="hero-title">AI-Powered Content &amp; Websites <br>for Small Businesses</h1>
-      <p class="hero-subtitle">I help businesses create professional social media content, visual assets and clean one-page websites using efficient AI workflows, so you can focus on running your business—not designing.</p>
+      <h1 class="hero-title">AI-Powered Content, Websites <br>&amp; Chatbots for Small Businesses</h1>
+      <p class="hero-subtitle">I help businesses create professional social media content, visual assets, clean one-page websites and simple AI chatbots using efficient AI workflows, so you can focus on running your business—not designing.</p>
       <a href="#portfolio" class="btn">View Portfolio Samples</a>
       <a href="#feedback" class="btn btn-secondary">Give Feedback</a>
+      <div class="hero-tags">
+        <span>Social media content</span>
+        <span>AI-built websites</span>
+        <span>AI chatbots</span>
+      </div>
     </div>
   </section>
 
@@ -438,7 +452,7 @@
   <section id="about" class="section-padding">
     <div class="container">
       <div class="value-prop">
-        <p><strong>Value proposition:</strong> I help small businesses and content creators maintain a consistent, professional online presence using AI-assisted design workflows—delivering polished social media posts, visual assets, brand content and AI-built websites in less time and at a fraction of traditional design costs.</p>
+        <p><strong>Value proposition:</strong> I help small businesses and content creators maintain a consistent, professional online presence using AI-assisted design workflows—delivering polished social media posts, visual assets, brand content, AI-built websites and simple AI chatbots in less time and at a fraction of traditional design costs.</p>
       </div>
     </div>
   </section>
@@ -472,7 +486,7 @@
         <p class="portfolio-description">A Twitter post helping followers decide whether to build custom software or buy existing solutions. Concise copy, bullet-point framework, and minimal graphic using VORLYNX visual identity palette.</p>
       </div>
 
-      <p style="margin-top: 32px; font-size: 0.95rem; color: var(--platinum-silver); opacity: 0.7;">And the site you're on? It's itself a working example — an AI-assisted website, built and hosted free.</p>
+      <p style="margin-top: 32px; font-size: 0.95rem; color: var(--platinum-silver); opacity: 0.7;">And the site you're on? It's itself a working example — an AI-assisted website built and hosted free, with a scripted chatbot in the corner as a live demo of the chatbot service.</p>
     </div>
   </section>
 
@@ -514,7 +528,7 @@
         </div>
         <div class="step">
           <div class="step-number">2</div>
-          <div>I build it — AI content or a one-page site, refined by hand</div>
+          <div>I build it — AI content, a one-page site or a simple chatbot</div>
         </div>
         <div class="step">
           <div class="step-number">3</div>
@@ -580,11 +594,11 @@
 
     var intents = [
       {k:['service','offer','what do you do','what can you','خدمات','خدمة','تقدمون','وش تسوون'],
-       r:"VORLYNX has four long-term areas:\n• Creative — AI-assisted content and AI-built websites (the current focus)\n• Labs — templates, prompt packs, guides\n• Automate — simple AI chat / workflow automation\n• Commerce — e-commerce, deliberately much later\n\nRight now we are validating Creative only — one offer, not four."},
+       r:"VORLYNX has four long-term areas:\n• Creative — AI content, AI-built websites and simple AI chatbots (the current focus)\n• Labs — templates, prompt packs, guides\n• Automate — simple AI chat / workflow automation\n• Commerce — e-commerce, deliberately much later\n\nRight now we are validating Creative only — one offer, not four."},
       {k:['price','pricing','cost','how much','سعر','أسعار','كم','تكلفة'],
-       r:"There is no fixed price list yet. This is a validation stage, so quoting before testing would be guesswork. Packages will be scoped per batch — for example 3–5 posts per week, 2 visual variations each, one revision round, plus an optional AI-built one-page website — and priced transparently. No guaranteed results or income, ever."},
+       r:"There is no fixed price list yet. This is a validation stage, so quoting before testing would be guesswork. Packages will be scoped per batch — for example 3–5 posts per week, 2 visual variations each, one revision round, plus optional AI-built websites and chatbots — and priced transparently. No guaranteed results or income, ever."},
       {k:['process','how does it work','steps','workflow','delivery','عملية','كيف يعمل','خطوات','تسليم'],
-       r:"Three steps:\n1) You share brand, audience and goals.\n2) I produce 3–5 sample posts or a one-page website using free-tier AI tools plus manual design review.\n3) You review and decide — no pressure.\n\nRevisions within 48 hours; files delivered via a shared folder."},
+       r:"Three steps:\n1) You share brand, audience and goals.\n2) I produce 3–5 sample posts, a one-page website or a simple chatbot demo using free-tier AI tools plus manual design review.\n3) You review and decide — no pressure.\n\nRevisions within 48 hours; files delivered via a shared folder."},
       {k:['portfolio','sample','example','work','أعمال','نماذج','معرض','أمثلة'],
        r:"The three samples on this page — a LinkedIn fashion post, an Instagram carousel and an X/Twitter framework — are original concept work. They are clearly marked as concept projects, not paid client work. No real client logos, testimonials or invented metrics are shown."},
       {k:['contact','email','reach','talk','message','اتصال','تواصل','ايميل','بريد','رسالة'],
@@ -594,7 +608,7 @@
       {k:['real','legit','fake','trust','clients','clients?','حقيقي','وهمي','عملاء','موثوق'],
        r:"Fair question. Everything here is labelled honestly: concept portfolio, no client roster, no invented metrics, awards or partnerships. The site exists to test whether the service is useful — not to look established."},
       {k:['automate','automation','bot','chatbot','أتمتة','روبوت','شات'],
-       r:"Automate is a future division: simple AI chat and workflow automation for small businesses. It would start with low-risk demos and human-reviewed workflows — not fully autonomous systems. This assistant itself is a scripted demo, not an AI model."},
+       r:"Simple FAQ and lead-capture chatbots are part of the Creative offer now. Deeper workflow automation is the future Automate division — it would start with low-risk, human-reviewed workflows, not fully autonomous systems. This assistant itself is a scripted demo, not a live AI model."},
       {k:['ecommerce','dropship','dropshipping','store','متجر','تجارة','دروبشيبينغ'],
        r:"Commerce / dropshipping is planned for much later. It needs supplier checks, shipping, returns, product compliance, customer support and real unit economics — none of which fit a 500 AED validation month."},
       {k:['legal','license','licence','tax','payment','guardian','قانون','ترخيص','ضرائب','دفع','ولي'],
